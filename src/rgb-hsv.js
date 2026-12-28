@@ -32,18 +32,19 @@ export function rgb2hsv(rgbR, rgbG, rgbB, fallbackhue) {
 * @param {Number} v - Value (0 - 100)
 * @return {ArrayRGB}
 * @example
-* hsv2rgb(100, 0, 0) // => [100, 0, 0]
+* hsv2rgb(0, 100, 100) // => [100, 0, 0]
 * @link http://alvyray.com/Papers/CG/hsv2rgb.htm
 */
 
 export function hsv2rgb(hsvH, hsvS, hsvV) {
-	const rgbI = floor(hsvH / 60);
+	const sector = hsvH / 60;
+	const rgbI = floor(sector) % 6;
 
 	// calculate rgb parts
-	const rgbF = hsvH / 60 - rgbI & 1 ? hsvH / 60 - rgbI : 1 - hsvH / 60 - rgbI;
+	const rgbF = sector - floor(sector);
 	const rgbM = hsvV * (100 - hsvS) / 100;
 	const rgbN = hsvV * (100 - hsvS * rgbF) / 100;
-	const rgbT = hsvV * (100 - (100 - rgbF) * hsvS / 100) / 100;
+	const rgbT = hsvV * (100 - (1 - rgbF) * hsvS) / 100;
 
 	const [ rgbR, rgbG, rgbB ] = rgbI === 5
 		? [ hsvV, rgbM, rgbN ]
